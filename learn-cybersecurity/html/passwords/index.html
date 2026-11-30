@@ -14,7 +14,7 @@
     }
     :root[data-theme="dark"] { --warn: #fbbf24; --warn-bg: #3a2a07; --bad: #f87171; --code-bg: #0b0d0c; }
 
-    main.app { display: block; text-align: left; padding: 32px 0 48px; }
+    main.app { display: block; text-align: left; padding-top: 32px; padding-bottom: 48px; }
     .mono { font-family: ui-monospace, "Cascadia Mono", Consolas, "Liberation Mono", monospace; }
 
     .page-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; margin-bottom: 24px; }
@@ -27,9 +27,10 @@
     .hint .icon { font-size: 22px; line-height: 1; }
 
     .split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 24px; align-items: start; }
-    .split.stacked { grid-template-columns: 1fr; max-width: 900px; margin: 0 auto; }
+    .split.stacked { grid-template-columns: minmax(0, 1fr); max-width: 900px; margin: 0 auto; }
     .split.stacked .browser { max-width: 520px; margin-left: auto; margin-right: auto; }
-    @media (max-width: 900px) { .split { grid-template-columns: 1fr; } .layout-btn { display: none; } }
+    @media (max-width: 900px) { .split { grid-template-columns: minmax(0, 1fr); } .layout-btn { display: none; } }
+    @media (max-width: 900px) { .hint { font-size: 14px; padding: 6px 12px; } .hint .icon { font-size: 17px; } }
     .layout-btn { margin: 8px 0 0 14px; font: inherit; font-size: 14px; color: var(--muted); background: none; border: 1px solid var(--line); border-radius: 8px; padding: 2px 10px; cursor: pointer; }
     .layout-btn:hover { color: var(--text); border-color: var(--accent); }
 
@@ -52,6 +53,7 @@
       padding: 12px 14px; font-size: 14.5px; line-height: 1.45; box-shadow: 0 8px 24px rgba(0,0,0,.18);
     }
     .info .pop p { margin: 0 0 6px; } .info .pop p:last-child { margin: 0; }
+    .info:not([open]) .pop { display: none; }
 
     /* the website (left) */
     .browser { background: var(--bg); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
@@ -127,7 +129,8 @@
     .db { background: var(--bg); border-radius: 10px; }
     .db-table { border-radius: 0 0 10px 10px; }
     .info.right .pop { left: auto; right: -8px; }
-    .db-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 16px; border-bottom: 1px solid var(--line); }
+    .db-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 16px; border-bottom: 1px solid var(--line); }
+    .db-actions { display: flex; align-items: center; gap: 8px; margin-left: auto; }
     .db-head .name { font-size: 14px; font-weight: 700; }
     .db-head .name span { color: var(--muted); font-weight: 400; }
     .small-btn { font-family: inherit; font-size: 13px; font-weight: 600; border: 1.5px solid var(--line); background: none; color: var(--muted); border-radius: 6px; padding: 4px 10px; cursor: pointer; }
@@ -181,7 +184,7 @@
     .tfa-grid .machine { padding: 4px 9px; }
     .chip.time { background: var(--surface); }
     .chip.code { font-weight: 700; color: var(--accent); font-size: 16px; }
-    th.c-tfa { width: 104px; }
+    th.c-tfa { width: 86px; }
     .tfa-cell { font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; }
     .tfa-cell.enc { color: var(--accent); font-weight: 600; }
     .tfa-cell.open { color: var(--bad); font-weight: 700; }
@@ -197,7 +200,7 @@
     .summary { font-size: 17px; font-weight: 700; margin: 12px 0 2px; }
     .summary.bad { color: var(--bad); }
     .sub { font-size: 14.5px; color: var(--muted); margin: 0; }
-    th.c-crk { width: 158px; }
+    th.c-crk { width: 130px; }
     .pill-crk { display: inline-block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; vertical-align: middle;
       padding: 1px 9px; border-radius: 999px; font-weight: 700; font-size: 14px; white-space: nowrap;
       color: var(--bad); background: color-mix(in srgb, var(--bad) 16%, transparent); }
@@ -239,7 +242,9 @@
 
     /* fixed layout: fixed-width columns for user/salt (and later 2FA), the rest goes to the hash */
     table { width: 100%; border-collapse: collapse; font-size: 15px; table-layout: fixed; }
-    th.c-user { width: 120px; } th.c-salt { width: 112px; }
+    th.c-user { width: 92px; } th.c-salt { width: 108px; }
+    td.salt-td { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    @media (min-width: 601px) { td.salt-td .f { display: none !important; } }  /* salt is fully visible there */
     td.user { overflow: hidden; text-overflow: ellipsis; }
     td.stored .s { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     th { text-align: left; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 600; padding: 10px 16px 6px; }
@@ -247,7 +252,7 @@
     td.user { font-weight: 600; white-space: nowrap; }
     td .val { word-break: break-all; }
     /* hashes: short in the table, full hash in a floating box on hover (or tap) */
-    td.stored, .hov { position: relative; }
+    td.stored, td.salt-td, .hov { position: relative; }
     .hov { cursor: default; text-decoration: underline dotted; text-underline-offset: 3px; }
     .val .f, .hov .f {
       display: none; position: absolute; z-index: 20; top: calc(100% - 6px); left: 8px;
@@ -257,7 +262,9 @@
     }
     .f .lbl { display: block; font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; font-size: 11.5px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
 
-    td.stored:hover .val .f, td.tfa-td:hover .val .f, .hov:hover .f { display: block; }
+    td.show .val .f, .hov.show .f { display: block; }
+    /* hover only with a real mouse; on touch screens :hover "sticks" after a tap */
+    @media (hover: hover) { td.stored:hover .val .f, td.tfa-td:hover .val .f, .hov:hover .f { display: block; } }
     td.tfa-td { position: relative; }
     .val .f.f-right { left: auto; right: 8px; width: auto; white-space: nowrap; }
     .hov .f { font-weight: 400; text-decoration: none; top: calc(100% + 6px); left: -8px; }
@@ -286,6 +293,40 @@
     @keyframes flash { from { background: color-mix(in srgb, var(--accent) 30%, transparent); } }
     .legend { padding: 10px 16px; border-top: 1px solid var(--line); font-size: 14px; color: var(--warn); font-weight: 600; }
     .legend[hidden] { display: none; }
+
+    /* phones */
+    @media (max-width: 600px) {
+      main.app { padding-top: 20px; }
+      .page-head { flex-direction: column; align-items: flex-start; }
+      .hint { font-size: 13px; padding: 5px 10px; gap: 8px; border-width: 1.5px; align-self: stretch; justify-content: center; }
+      .hint .icon { font-size: 15px; }
+      .panel { padding: 14px; }
+      .methods { gap: 6px; }
+      .methods button { padding: 8px; font-size: 14px; }
+      .methods button small { font-size: 11.5px; }
+      /* the 2FA grid may scroll sideways inside its box; the table always fits */
+      .flow { overflow-x: auto; }
+      table { font-size: 13px; }
+      th, td { padding-left: 8px; padding-right: 8px; }
+      th { font-size: 10.5px; letter-spacing: .03em; }
+      td { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      th.c-user { width: 50px; } th.c-salt { width: 48px; } th.c-tfa { width: 34px; } th.c-crk { width: 92px; }
+      .tfa-cell .tx, .pill-crk .tx, .safe .tx { display: none; }
+      .pill-crk { padding-left: 6px; padding-right: 6px; font-size: 12px; }
+      /* tap a value: the full hash / secret opens as a box at the bottom of the screen */
+      .val .f, .val .f.f-right { position: fixed; left: 16px; right: 16px; bottom: 16px; top: auto; width: auto; white-space: normal; z-index: 60; }
+      td.stored, td.tfa-td, td.salt-td { cursor: pointer; }
+      /* info popups: bottom of the screen, full width, so they never stick out to the right */
+      .info .pop, .info.right .pop { position: fixed; left: 16px; right: 16px; top: auto; bottom: 16px; width: auto; z-index: 60; max-height: 60vh; overflow-y: auto; }
+      .tfa-grid { font-size: 13px; gap: 6px; }
+      .db-head { padding: 10px 12px; }
+      .db-head .name { display: flex; flex-wrap: wrap; column-gap: 5px; }
+      .phone .ph-row { flex-wrap: wrap; gap: 6px 10px; }
+      .phone .ph-code { white-space: nowrap; font-size: 24px; }
+      .phone .ph-lbl { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .small-btn { white-space: nowrap; }
+      .tour-start { text-align: left; }
+    }
   </style>
 </head>
 <body>
@@ -404,7 +445,7 @@
         </div>
 
         <div class="methods-label">Same users, but the server stores passwords as:
-          <details class="info"><summary>i</summary><div class="pop" id="dbInfo"></div></details></div>
+          <details class="info right"><summary>i</summary><div class="pop" id="dbInfo"></div></details></div>
         <div class="methods">
           <button type="button" data-method="plain" aria-pressed="true">Plain text<small>saved as typed</small></button>
           <button type="button" data-method="hash" aria-pressed="false">Hash<small>scrambled</small></button>
@@ -422,7 +463,7 @@
         <div class="db">
           <div class="db-head">
             <div class="name">Database <span class="mono">users</span></div>
-            <div style="display:flex;align-items:center;gap:8px">
+            <div class="db-actions">
               <button type="button" class="small-btn danger" id="crack">🔓 Steal &amp; crack</button>
               <button type="button" class="small-btn" id="reset">Reset</button>
             </div>
@@ -577,7 +618,7 @@
   }
   function short(hex) { return hex.slice(0, 12) + '…'; }
   // Floating box with the full hash, shown on hover (see CSS .f).
-  function fullBox(hex) { return '<span class="f"><span class="lbl">Full hash</span>' + hex.match(/.{1,8}/g).join(' ') + '</span>'; }
+  function fullBox(hex, who) { return '<span class="f"><span class="lbl">Full hash' + (who ? ' of ' + esc(who) : '') + '</span>' + hex.match(/.{1,8}/g).join(' ') + '</span>'; }
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); }
 
   /* state */
@@ -609,7 +650,7 @@
 
   var DB_INFO = {
     plain: '<p><b>Plain text:</b> the password is saved exactly as typed.</p><p>Whoever gets this table can log in as everyone, and try the same passwords on other websites.</p><p>This careless server even keeps the 2FA secret readable (🔑). Normally it is stored encrypted.</p>',
-    hash: '<p><b>Hash:</b> the password goes through a one-way function (SHA-256). The server only keeps the result.</p><p>Hover over a row to see the full hash.</p><p>But: the same password always gives the same hash. Look at alice and carol.</p><p>The 2FA secret can\'t be hashed, because the server needs it to compute codes. So it is locked (encrypted, 🔒). The key is kept outside the database.</p>',
+    hash: '<p><b>Hash:</b> the password goes through a one-way function (SHA-256). The server only keeps the result.</p><p>Hover over (or tap) a hash to see it in full.</p><p>But: the same password always gives the same hash. Look at alice and carol.</p><p>The 2FA secret can\'t be hashed, because the server needs it to compute codes. So it is locked (encrypted, 🔒). The key is kept outside the database.</p>',
     salt: '<p><b>Hash + salt:</b> every user gets a random “salt” that is mixed in before hashing.</p><p>Now the same password gives a different stored value for every user. The salt itself is not secret.</p><p>The 2FA secret can\'t be hashed, because the server needs it to compute codes. So it is locked (encrypted, 🔒). The key is kept outside the database, so a stolen table alone is useless.</p>'
   };
 
@@ -618,19 +659,19 @@
   // otherwise it is shown as encrypted (it can't be hashed: the server needs it to make codes).
   function tfaCell(u) {
     if (!u.tfa) return '<span class="tfa-cell muted">off</span>';
-    if (method === 'plain') return '<span class="val"><span class="tfa-cell open mono">🔑 ' + u.tfa + '</span>' +
-      '<span class="f f-right"><span class="lbl">2FA secret (readable!)</span>' + fmtSecret(u.tfa) + '</span></span>';
+    if (method === 'plain') return '<span class="val"><span class="tfa-cell open mono">🔑<span class="tx"> ' + u.tfa + '</span></span>' +
+      '<span class="f f-right"><span class="lbl">' + esc(u.name) + '\'s 2FA secret (readable!)</span>' + fmtSecret(u.tfa) + '</span></span>';
     // Demo stand-in for the encrypted secret: looks like gibberish, can't be read without the key.
     var locked = sha256('server-key|' + u.tfa).slice(0, 32).match(/.{1,8}/g).join(' ');
-    return '<span class="val"><span class="tfa-cell enc">🔒 on</span>' +
-      '<span class="f f-right"><span class="lbl">2FA secret, encrypted</span>' + locked +
-      '<span class="lbl" style="margin-top:6px">🔑 Key: not in the database</span></span></span>';
+    return '<span class="val"><span class="tfa-cell enc">🔒<span class="tx"> on</span></span>' +
+      '<span class="f f-right"><span class="lbl">' + esc(u.name) + '\'s 2FA secret, encrypted</span>' + locked +
+      '<span class="lbl" style="margin-top:6px;text-transform:none;letter-spacing:0;font-size:12.5px">🔑 Locked with the server key. That key is stored elsewhere, not in this table.</span></span></span>';
   }
 
   function renderDb(flashName) {
     var withSalt = method === 'salt';
     var withCrack = !!attack;
-    $('dbHeadRow').innerHTML = '<th class="c-user">Username</th>' + (withSalt ? '<th class="c-salt">Salt</th>' : '') +
+    $('dbHeadRow').innerHTML = '<th class="c-user">User</th>' + (withSalt ? '<th class="c-salt">Salt</th>' : '') +
       '<th>' + (method === 'plain' ? 'Password' : 'Stored hash') + '</th>' +
       '<th class="c-tfa">2FA</th>' +
       (withCrack ? '<th class="c-crk">Cracked</th>' : '');
@@ -648,14 +689,14 @@
     $('dbBody').innerHTML = users.map(function (u, i) {
       var v = values[i], dup = v in groupOf;
       var cls = [dup ? 'dup g' + (groupOf[v] % 5) : '', u.name === flashName ? 'flash' : '', u.name === loggedIn ? 'active' : ''].join(' ');
-      var shown = method === 'plain' ? esc(v) : '<span class="s">' + v + '</span>' + fullBox(v);
+      var shown = method === 'plain' ? esc(v) : '<span class="s">' + v + '</span>' + fullBox(v, u.name);
       return '<tr class="' + cls + '"><td class="user">' + esc(u.name) + '</td>' +
-        (withSalt ? '<td class="mono">' + u.salt + '</td>' : '') +
+        (withSalt ? '<td class="mono salt-td"><span class="val">' + u.salt + '<span class="f"><span class="lbl">Salt of ' + esc(u.name) + ' (not secret)</span>' + u.salt + '</span></span></td>' : '') +
         '<td class="stored mono"><span class="val">' + shown + '</span></td>' +
         '<td class="tfa-td">' + tfaCell(u) + '</td>' +
         (withCrack ? '<td>' + (attack.cracked[u.name] !== undefined
-          ? '<span class="pill-crk mono" title="' + esc(attack.cracked[u.name]) + '">🔓 ' + esc(attack.cracked[u.name]) + '</span>'
-          : (attack.done ? '<span class="safe">🔒 not found</span>' : '')) + '</td>' : '') +
+          ? '<span class="pill-crk mono" title="' + esc(attack.cracked[u.name]) + '"><span class="tx">🔓 </span>' + esc(attack.cracked[u.name]) + '</span>'
+          : (attack.done ? '<span class="safe">🔒<span class="tx"> not found</span></span>' : '')) + '</td>' : '') +
         '</tr>';
     }).join('');
 
@@ -664,7 +705,7 @@
       legend.hidden = false;
       legend.innerHTML = groups.map(function (g, i) {
         var what = method === 'plain' ? 'Same password <span class="mono">' + esc(g.value) + '</span>:'
-                                      : 'Same hash <span class="mono hov">' + short(g.value) + fullBox(g.value) + '</span>:';
+                                      : 'Same hash <span class="mono hov">' + short(g.value) + fullBox(g.value, g.names.join(' and ')) + '</span>:';
         return '<div class="grp-line g' + (i % 5) + '"><span class="sw"></span><span>' + what +
           ' <span class="names">' + g.names.map(esc).join(', ') + '</span></span></div>';
       }).join('');
@@ -951,7 +992,7 @@
       '<span></span><span class="h">Shared secret</span><span></span><span class="h">Time</span><span></span><span class="h">Code</span>' +
       row('📱 Phone') + row('🖥️ Server') + '</div>' +
       '<div class="compare">Same secret + same time = same code. New code in ' + secsLeft(now) + ' s.</div>' +
-      (method === 'plain' ? '' : '<div class="compare">🔑 The server keeps its copy locked and unlocks it with a key outside the database.</div>') +
+      (method === 'plain' ? '' : '<div class="compare">🔑 The server keeps its copy locked and unlocks it with the server key, which is stored outside the database.</div>') +
       typedHtml +
       '<div class="compare"><button type="button" class="link-btn" data-act="tfa-detail">🔍 How is the code made?</button></div>';
   }
@@ -1182,6 +1223,16 @@
       try { navigator.clipboard.writeText(code).then(done, function () {}); } catch (err) {}
     });
   });
+  // touch screens: tap a stored value to show the full hash / secret for 3 seconds
+  // (tap again or elsewhere closes it right away)
+  var showTimer = null;
+  document.addEventListener('click', function (e) {
+    var td = e.target.closest && e.target.closest('#dbBody td.stored, #dbBody td.tfa-td, #dbBody td.salt-td, .hov');
+    document.querySelectorAll('#dbBody td.show, .hov.show').forEach(function (x) { if (x !== td) x.classList.remove('show'); });
+    clearTimeout(showTimer);
+    if (td && td.querySelector('.f') && td.classList.toggle('show'))
+      showTimer = setTimeout(function () { td.classList.remove('show'); }, 3000);
+  });
   $('setupConfirm').addEventListener('click', confirmSetup);
   $('setupCancel').addEventListener('click', cancelTfa);
   $('codeSubmit').addEventListener('click', submitCode);
@@ -1249,7 +1300,9 @@
     var first = els[0];
     if (first) {
       var r = first.getBoundingClientRect();
-      if (r.top < 70 || r.bottom > window.innerHeight - 200) first.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      // phones: put it at the top, the walkthrough box covers the bottom of the screen
+      var small = window.innerWidth <= 600;
+      if (r.top < 70 || r.bottom > window.innerHeight - 200) first.scrollIntoView({ behavior: 'smooth', block: small ? 'start' : 'center' });
     }
   }
   function tourShow(i) {
