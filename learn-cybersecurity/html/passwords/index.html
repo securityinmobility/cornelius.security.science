@@ -129,7 +129,8 @@
     .db { background: var(--bg); border-radius: 10px; }
     .db-table { border-radius: 0 0 10px 10px; }
     .info.right .pop { left: auto; right: -8px; }
-    .db-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 16px; border-bottom: 1px solid var(--line); }
+    .db-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 16px; border-bottom: 1px solid var(--line); }
+    .db-actions { display: flex; align-items: center; gap: 8px; margin-left: auto; }
     .db-head .name { font-size: 14px; font-weight: 700; }
     .db-head .name span { color: var(--muted); font-weight: 400; }
     .small-btn { font-family: inherit; font-size: 13px; font-weight: 600; border: 1.5px solid var(--line); background: none; color: var(--muted); border-radius: 6px; padding: 4px 10px; cursor: pointer; }
@@ -318,6 +319,8 @@
       /* info popups: bottom of the screen, full width, so they never stick out to the right */
       .info .pop, .info.right .pop { position: fixed; left: 16px; right: 16px; top: auto; bottom: 16px; width: auto; z-index: 60; max-height: 60vh; overflow-y: auto; }
       .tfa-grid { font-size: 13px; gap: 6px; }
+      .db-head { padding: 10px 12px; }
+      .db-head .name { display: flex; flex-wrap: wrap; column-gap: 5px; }
       .phone .ph-row { flex-wrap: wrap; gap: 6px 10px; }
       .phone .ph-code { white-space: nowrap; font-size: 24px; }
       .phone .ph-lbl { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -460,7 +463,7 @@
         <div class="db">
           <div class="db-head">
             <div class="name">Database <span class="mono">users</span></div>
-            <div style="display:flex;align-items:center;gap:8px">
+            <div class="db-actions">
               <button type="button" class="small-btn danger" id="crack">🔓 Steal &amp; crack</button>
               <button type="button" class="small-btn" id="reset">Reset</button>
             </div>
