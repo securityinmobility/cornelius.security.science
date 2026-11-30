@@ -53,6 +53,7 @@
       padding: 12px 14px; font-size: 14.5px; line-height: 1.45; box-shadow: 0 8px 24px rgba(0,0,0,.18);
     }
     .info .pop p { margin: 0 0 6px; } .info .pop p:last-child { margin: 0; }
+    .info:not([open]) .pop { display: none; }
 
     /* the website (left) */
     .browser { background: var(--bg); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
@@ -314,6 +315,8 @@
       /* tap a value: the full hash / secret opens as a box at the bottom of the screen */
       .val .f, .val .f.f-right { position: fixed; left: 16px; right: 16px; bottom: 16px; top: auto; width: auto; white-space: normal; z-index: 60; }
       td.stored, td.tfa-td, td.salt-td { cursor: pointer; }
+      /* info popups: bottom of the screen, full width, so they never stick out to the right */
+      .info .pop, .info.right .pop { position: fixed; left: 16px; right: 16px; top: auto; bottom: 16px; width: auto; z-index: 60; max-height: 60vh; overflow-y: auto; }
       .tfa-grid { font-size: 13px; gap: 6px; }
       .phone .ph-row { flex-wrap: wrap; gap: 6px 10px; }
       .phone .ph-code { white-space: nowrap; font-size: 24px; }
@@ -439,7 +442,7 @@
         </div>
 
         <div class="methods-label">Same users, but the server stores passwords as:
-          <details class="info"><summary>i</summary><div class="pop" id="dbInfo"></div></details></div>
+          <details class="info right"><summary>i</summary><div class="pop" id="dbInfo"></div></details></div>
         <div class="methods">
           <button type="button" data-method="plain" aria-pressed="true">Plain text<small>saved as typed</small></button>
           <button type="button" data-method="hash" aria-pressed="false">Hash<small>scrambled</small></button>
