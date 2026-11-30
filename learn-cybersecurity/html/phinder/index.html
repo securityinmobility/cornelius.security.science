@@ -110,7 +110,7 @@
     .code-in:focus { outline: none; border-color: var(--accent); }
     .soon { margin-top: 12px; font-size: 14.5px; color: var(--muted); min-height: 1.4em; }
     .conn { background: var(--bad-bg); color: var(--text); border-radius: 10px; padding: 8px 14px; margin-bottom: 14px; text-align: center; font-size: 15px; }
-    .conn[hidden], #hLobby[hidden], #hGame[hidden], #hEnd[hidden], #pWait[hidden], #pPlay[hidden], .locked[hidden], #hCtl[hidden], .btn[hidden], .small-note[hidden] { display: none !important; }
+    .topline[hidden], .conn[hidden], #hLobby[hidden], #hGame[hidden], #hEnd[hidden], #pWait[hidden], #pPlay[hidden], .locked[hidden], #hCtl[hidden], .btn[hidden], .small-note[hidden] { display: none !important; }
 
     /* host */
     .game.wide { max-width: 680px; }
@@ -160,6 +160,13 @@
     .modal-box { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 24px; width: 100%; max-width: 380px; box-shadow: 0 20px 50px rgba(0,0,0,.35); text-align: center; }
     .modal-box p { margin: 0 0 20px; font-size: 1.1rem; font-weight: 600; }
     .btn.danger { background: var(--bad); border-color: var(--bad); color: #fff; }
+    @media (hover: none) { .keys-only { display: none; } }
+    /* phones */
+    @media (max-width: 600px) {
+      .online .panel:last-child { order: -1; }          /* on a phone you usually join, so "Join" comes first */
+      .card .addr { font-size: 12.5px; word-break: normal; overflow-wrap: anywhere; }
+      .card { padding: 18px 16px 16px; }
+    }
   </style>
 </head>
 <body>
@@ -206,7 +213,7 @@
           <button type="button" class="btn-phish" id="btnPhish">🎣 Phish</button>
           <button type="button" class="btn-legit" id="btnLegit">Legit ✅</button>
         </div>
-        <div class="hint" id="hint">Swipe left or right, or use the ← → keys.</div>
+        <div class="hint" id="hint">Swipe left or right<span class="keys-only">, or use the ← → keys</span>.</div>
         <div class="reveal" id="reveal" hidden></div>
       </div>
     </section>
@@ -286,7 +293,7 @@
     <section class="view" id="vPlayer" hidden>
       <div class="game">
         <div class="conn" id="pConn" hidden>Connection lost. Reconnecting…</div>
-        <div class="topline"><span>Room <b class="mono" id="pName"></b> · <button type="button" class="leave" id="pLeave">Leave</button></span><span>Score <b id="pScore">0</b></span></div>
+        <div class="topline" id="pTop"><span>Room <b class="mono" id="pName"></b> · <button type="button" class="leave" id="pLeave">Leave</button></span><span>Score <b id="pScore">0</b></span></div>
         <div class="center wait" id="pWait">
           <div class="big" id="pWaitIcon">⏳</div>
           <p id="pWaitText"></p>
@@ -700,9 +707,11 @@
     if ($('vPlayer').hidden) show('vPlayer');
     if (s.phase === 'gone' || s.phase === 'closed') {
       leave();
+      $('pTop').hidden = true;
       wait('👋', 'The room was closed. Thanks for playing!', true, true);
       return;
     }
+    $('pTop').hidden = false;
     $('pName').textContent = s.code;
     $('pScore').textContent = s.score;
 
