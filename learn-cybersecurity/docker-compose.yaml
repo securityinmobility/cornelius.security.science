@@ -1,14 +1,14 @@
+# learn.security.science. Both images are built from
+# https://github.com/securityinmobility/learn-cybersecurity and pushed to GHCR;
+# watchtower pulls new :latest images automatically.
 services:
   learn-cybersecurity:
-    image: nginx:mainline-alpine
+    image: ghcr.io/securityinmobility/learn-cybersecurity:latest
     restart: always
-    volumes:
-      - ./html:/usr/share/nginx/html:ro
-      - ./nginx.conf:/etc/nginx/nginx.conf:ro
     networks:
       - web
       - phinder
-    # nginx access log is disabled in nginx.conf; additionally keep Docker from
+    # nginx access log is disabled in the image's nginx.conf; additionally keep Docker from
     # persisting any container output (error lines can contain client IPs).
     logging:
       driver: "none"
@@ -32,16 +32,9 @@ services:
   # Phinder online rooms. Only reachable through nginx (/api/), no own Traefik route.
   # Keeps everything in memory: no database, no volume, no logs.
   learn-cybersecurity-phinder:
-    image: node:22-alpine
+    image: ghcr.io/securityinmobility/learn-cybersecurity-phinder:latest
     restart: always
     user: node
-    working_dir: /app
-    command: ["node", "server.js"]
-    environment:
-      - CARDS_PATH=/cards/cards.js
-    volumes:
-      - ./phinder-server:/app:ro
-      - ./html/phinder:/cards:ro
     read_only: true
     networks:
       phinder:
