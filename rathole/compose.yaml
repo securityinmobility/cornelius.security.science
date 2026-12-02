@@ -1,7 +1,6 @@
 services:
   rathole:
-    #image: docker.io/rapiz1/rathole:latest
-    build: https://github.com/rapiz1/rathole.git#main
+    image: ghcr.io/rathole-org/rathole:dev
     command: --server /app/server.toml
     restart: always
     networks:
