@@ -6,7 +6,13 @@ services:
     restart: always
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
-      # registry logins (GHCR) of the host's root user
-      - /root/.docker/config.json:/config.json:ro
+      # registry logins of the host's root user ('{}' is enough while all images are public).
+      # Long syntax: if the file is missing, fail instead of silently creating a directory there.
+      - type: bind
+        source: /root/.docker/config.json
+        target: /config.json
+        read_only: true
+        bind:
+          create_host_path: false
     # check every 10 min; remove the old image after an update
     command: --interval 600 --cleanup
