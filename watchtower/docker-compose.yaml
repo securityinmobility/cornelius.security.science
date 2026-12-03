@@ -1,8 +1,12 @@
 services:
   watchtower:
-    image: containrrr/watchtower
+    # Maintained fork of containrrr/watchtower (archived 2025-12; its last image speaks
+    # Docker API 1.25, which Docker Engine 29 rejects). The fork negotiates the API version.
+    image: nickfedor/watchtower:latest
     restart: always
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
+      # registry logins (GHCR) of the host's root user
       - /root/.docker/config.json:/config.json:ro
-    command: --interval 600
+    # check every 10 min; remove the old image after an update
+    command: --interval 600 --cleanup
