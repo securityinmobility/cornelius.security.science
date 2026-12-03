@@ -1,15 +1,18 @@
 # learn.security.science. The image is built from
 # https://github.com/securityinmobility/learn-cybersecurity and pushed to GHCR;
 # watchtower pulls new :latest images automatically.
-# One container: nginx (static pages) + Phinder server (online rooms, only reachable through nginx /api/).
+# One Node process serves the pages and the Phinder online rooms (/api/).
+# Keeps everything in memory: no database, no volume, no logs.
 services:
   learn-cybersecurity:
     image: ghcr.io/securityinmobility/learn-cybersecurity:latest
     restart: always
+    user: node
+    read_only: true
     networks:
       - web
-    # nginx access log is disabled in the image's nginx.conf; additionally keep Docker from
-    # persisting any container output (error lines can contain client IPs).
+    # The server writes no logs; additionally keep Docker from
+    # persisting any container output.
     logging:
       driver: "none"
     deploy:
