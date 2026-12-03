@@ -1,21 +1,24 @@
-# learn.security.science. Both images are built from
+# learn.security.science. The image is built from
 # https://github.com/securityinmobility/learn-cybersecurity and pushed to GHCR;
 # watchtower pulls new :latest images automatically.
+# One Node process serves the pages and the Phinder online rooms (/api/).
+# Keeps everything in memory: no database, no volume, no logs.
 services:
   learn-cybersecurity:
     image: ghcr.io/securityinmobility/learn-cybersecurity:latest
     restart: always
+    user: node
+    read_only: true
     networks:
       - web
-      - phinder
-    # nginx access log is disabled in the image's nginx.conf; additionally keep Docker from
-    # persisting any container output (error lines can contain client IPs).
+    # The server writes no logs; additionally keep Docker from
+    # persisting any container output.
     logging:
       driver: "none"
     deploy:
       resources:
         limits:
-          cpus: '0.25'
+          cpus: '0.5'
           memory: '1g'
     labels:
       - "traefik.enable=true"
@@ -29,28 +32,6 @@ services:
       - "traefik.http.middlewares.learn-cybersecurity-gzip.compress.excludedcontenttypes=text/event-stream"
       - "traefik.http.services.learn-cybersecurity.loadbalancer.server.port=80"
 
-  # Phinder online rooms. Only reachable through nginx (/api/), no own Traefik route.
-  # Keeps everything in memory: no database, no volume, no logs.
-  learn-cybersecurity-phinder:
-    image: ghcr.io/securityinmobility/learn-cybersecurity-phinder:latest
-    restart: always
-    user: node
-    read_only: true
-    networks:
-      phinder:
-        aliases:
-          - phinder
-    logging:
-      driver: "none"
-    deploy:
-      resources:
-        limits:
-          cpus: '0.25'
-          memory: '1g'
-
 networks:
   web:
     external: true
-  # internal only: the Phinder server has no internet access
-  phinder:
-    internal: true
